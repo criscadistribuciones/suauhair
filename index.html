@@ -6,6 +6,20 @@
   <title>SUAU Hair Experience · Alisados y spa capilar en Vila-real</title>
   <meta name="description" content="SUAU Hair Experience: alisados brasileños, bótox capilar y experiencias de spa en Vila-real (Castellón). Pide tu cita por WhatsApp al 604 808 239.">
   <meta name="theme-color" content="#243027">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icono-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!-- Lo que enseñan WhatsApp e Instagram al compartir el enlace. Si cambia la imagen, cambiar también el ?v= -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="SUAU Hair Experience">
+  <meta property="og:url" content="https://suauhair.es/">
+  <meta property="og:title" content="SUAU Hair Experience · Alisados y spa capilar en Vila-real">
+  <meta property="og:description" content="Especialistas en alisados brasileños, bótox capilar y experiencias de spa en Vila-real. Pide tu cita por WhatsApp.">
+  <meta property="og:image" content="https://suauhair.es/compartir.jpg?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SUAU Hair Experience: tu pelo, tu momento">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -48,6 +62,7 @@
     .lead { font-size: 1.12rem; max-width: 560px; }
     .onda { position: absolute; left: -2vw; right: -2vw; width: 104vw; height: 120px; pointer-events: none; opacity: .35; }
 
+    .cierre-banda { margin: 0; padding: 13px clamp(16px, 5vw, 64px); background: var(--arena); color: var(--verde); text-align: center; font-weight: 500; font-size: .98rem; line-height: 1.45; }
     .hero { position: relative; max-width: 860px; }
     .hero .tag { color: var(--arena); }
     .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
@@ -125,6 +140,9 @@
     <a href="#contacto" class="pill pill-cobre">Pide tu cita</a>
   </nav>
 </header>
+
+<!-- Cierre por vacaciones: el script del final lo enseña solo hasta el día de vuelta (data-hasta, hora de España) -->
+<p class="cierre-banda" data-hasta="2027-01-11" hidden><strong>Cerramos por vacaciones</strong> del 24 de diciembre al 10 de enero. Volvemos el lunes 11 de enero.</p>
 
 <section id="inicio" class="section oscura">
   <svg class="onda" style="top:30px" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C150 60, 220 10, 380 22 S620 100, 760 70 S1000 5, 1200 40" fill="none" stroke="#D37550" stroke-width="2"/></svg>
@@ -242,7 +260,7 @@
   <div style="position:relative; max-width:760px">
     <p class="tag" style="color:var(--arena)">Contacto</p>
     <h2>Pide tu cita</h2>
-    <p><strong>Horario</strong><br>De lunes a viernes, de 10:00 a 18:00</p>
+    <p><strong>Horario</strong><br>De lunes a viernes, de 10:00 a 18:00<span data-hasta="2027-01-11" hidden><br>Cerrado por vacaciones del 24 de diciembre al 10 de enero.</span></p>
     <p><strong>Dónde</strong><br>Carrer d'Alfons el Magnànim, 11A, bajo<br>12540 Vila-real · Castellón<br><a href="https://maps.app.goo.gl/UrssDC4w7Mv5gWWB6" target="_blank" rel="noopener">Ver en el mapa</a></p>
     <p><strong>Teléfono y WhatsApp</strong><br><a href="tel:+34604808239">604 808 239</a></p>
     <p><strong>Instagram</strong><br><a href="https://www.instagram.com/suauhairexperience/" target="_blank" rel="noopener">@suauhairexperience</a></p>
@@ -256,6 +274,12 @@
 </footer>
 
 <script>
+// Avisos con fecha (cierre por vacaciones): se ven hasta el día anterior a data-hasta, con la fecha de España
+(() => {
+  const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  document.querySelectorAll("[data-hasta]").forEach((e) => { e.hidden = hoy >= e.dataset.hasta; });
+})();
+
 // Pestañas de los servicios. Sin JavaScript se ven los tres seguidos.
 (() => {
   const lista = document.querySelector(".tabs"), tabs = [...lista.children];
