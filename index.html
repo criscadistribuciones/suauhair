@@ -100,6 +100,46 @@
     .faq details[open] summary::after { content: "–"; }
     .faq p { margin: 0; padding: 0 24px 20px; }
 
+    .r-form { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; margin-top: 28px; }
+    .r-pasos { display: grid; gap: 18px; min-width: 0; }
+    .r-caja { background: var(--crema); border: 0; border-radius: var(--radius); padding: clamp(20px, 3vw, 30px); margin: 0; min-width: 0; }
+    .r-caja[hidden], .r-form[hidden] { display: none; }
+    .r-caja legend { float: left; width: 100%; font: 600 1.15rem var(--sans); padding: 0; margin: 0 0 14px; }
+    .r-caja legend + * { clear: both; }
+    .r-caja h3 { font-size: 2rem; margin: 0 0 .4em; }
+    .r-caja label, .r-eti { display: block; font-size: .92rem; font-weight: 500; margin: 0 0 14px; }
+    .r-eti { margin-bottom: 0; } .r-par { margin-bottom: 14px; } .r-par label { margin: 0; }
+    .r-caja input:not([type="radio"], [type="checkbox"]), .r-caja select, .r-caja textarea { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border: 1px solid #8d8371; border-radius: 12px; background: #fff; color: var(--verde); font: 400 16px var(--sans); }
+    .r-par { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    .r-ops { display: grid; gap: 8px; margin-bottom: 14px; }
+    .r-caja .r-op { display: flex; align-items: center; gap: 12px; margin: 0; padding: 14px 16px; background: #fff; border: 1.5px solid var(--arena); border-radius: 14px; cursor: pointer; font-size: 1rem; }
+    .r-op b { margin-left: auto; font-weight: 600; text-align: right; }
+    .r-op:has(:checked) { border-color: var(--verde); box-shadow: inset 0 0 0 1px var(--verde); }
+    .r-op input, .r-check input { accent-color: var(--verde); width: 20px; height: 20px; flex: none; margin: 0; }
+    .r-fila { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+    .r-dias { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; margin: 0 0 18px; }
+    .r-dias .r-nota { grid-column: 1 / -1; }
+    .r-chip, .r-dia { border: 1.5px solid var(--arena); background: #fff; color: var(--verde); font: 500 .95rem var(--sans); cursor: pointer; min-height: 44px; }
+    .r-chip { border-radius: 999px; padding: 9px 18px; }
+    .r-dia { border-radius: 14px; padding: 8px 4px; }
+    .r-dia small, .r-dia b { display: block; font-size: .8rem; }
+    .r-dia b { font-size: 1.15rem; font-weight: 600; }
+    .r-chip[aria-pressed="true"], .r-dia[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: var(--crema); }
+    .r-nota { font-size: .9rem; line-height: 1.5; margin: 0 0 14px; }
+    .r-link { border: 0; background: none; padding: 0; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+    .r-error { color: #A32A12; font-weight: 600; font-size: .92rem; margin: 0 0 14px; }
+    .r-error:empty { display: none; }
+    .r-ella { background: #fff; border-radius: 14px; padding: 14px 16px; margin: 0 0 14px; }
+    .r-ella p { margin: 0 0 8px; } .r-ella .r-chip { margin: 0 4px 8px 0; }
+    .r-caja .r-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+    .r-resumen { position: sticky; top: 110px; }
+    .r-resumen dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0 0 16px; }
+    .r-resumen dt { font-size: .9rem; } .r-resumen dd { margin: 0; text-align: right; font-weight: 600; }
+    .r-resumen .pill { width: 100%; cursor: pointer; } .r-resumen .pill:disabled { opacity: .6; }
+    .r-espera { max-width: 760px; margin-top: 18px; } .r-espera .pill { cursor: pointer; }
+    .r-form :focus-visible, .r-espera :focus-visible { outline: 3px solid var(--cobre); outline-offset: 2px; }
+    #rh-titulo:focus { outline: none; }
+
     .contacto p { margin: 0 0 18px; }
     .contacto strong { font-family: var(--display); font-weight: 400; color: var(--cobre); font-size: 1.15rem; letter-spacing: .04em; }
 
@@ -116,6 +156,7 @@
       .nav .logo-img { width: 90px; height: 52px; }
       .section { scroll-margin-top: 60px; }
     }
+    @media (max-width: 940px) { .r-form { grid-template-columns: minmax(0, 1fr); } .r-resumen { position: static; } }
     @media (max-width: 760px) {
       .spa-principal { grid-template-columns: 1fr; }
       .tabs { gap: 6px; }
@@ -137,12 +178,12 @@
     <a href="#regalo">Tarjetas regalo</a>
     <a href="#preguntas">Preguntas</a>
     </div>
-    <a href="#contacto" class="pill pill-cobre">Pide tu cita</a>
+    <a href="#reservar" class="pill pill-cobre">Reserva tu cita</a>
   </nav>
 </header>
 
 <!-- Cierre por vacaciones: el script del final lo enseña solo hasta el día de vuelta (data-hasta, hora de España) -->
-<p class="cierre-banda" data-hasta="2027-01-11" hidden><strong>Cerramos por vacaciones</strong> del 24 de diciembre al 10 de enero. Volvemos el lunes 11 de enero. <a href="https://wa.me/34604808239?text=Hola%2C%20quiero%20pedir%20cita" target="_blank" rel="noopener">Ya puedes pedir tu cita por WhatsApp</a>.</p>
+<p class="cierre-banda" data-hasta="2027-01-11" hidden><strong>Cerramos por vacaciones</strong> del 24 de diciembre al 10 de enero. Volvemos el lunes 11 de enero. <a href="#reservar">Ya puedes reservar tu cita</a>.</p>
 
 <section id="inicio" class="section oscura">
   <svg class="onda" style="top:30px" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C150 60, 220 10, 380 22 S620 100, 760 70 S1000 5, 1200 40" fill="none" stroke="#D37550" stroke-width="2"/></svg>
@@ -152,7 +193,7 @@
     <h1>Tu pelo,<br><span class="firma">tu momento</span></h1>
     <p class="lead">Especialistas en alisados brasileños, bótox capilar y experiencias de spa en Vila-real. Cuidamos tu cabello para que disfrutes de él dentro y fuera del salón.</p>
     <div class="hero-cta">
-      <a href="https://wa.me/34604808239?text=Hola%2C%20quiero%20pedir%20cita" target="_blank" rel="noopener" class="pill pill-cobre pill-lg">Pide tu cita por WhatsApp</a>
+      <a href="#reservar" class="pill pill-cobre pill-lg">Reserva tu cita</a>
       <a href="#servicios" class="pill pill-linea pill-lg">Ver los servicios</a>
     </div>
   </div>
@@ -170,12 +211,12 @@
     <h3>Alisado brasileño</h3>
     <p>Consigue un cabello liso, brillante, sin encrespamiento y mucho más fácil de manejar en tu día a día. El resultado es definitivo en la zona tratada.</p>
     <p>El precio depende del largo y las características de tu cabello. Solicita tu presupuesto personalizado por <a href="https://wa.me/34604808239?text=Hola%2C%20quiero%20saber%20el%20precio%20de%20un%20alisado" target="_blank" rel="noopener">WhatsApp</a> o presencialmente.</p>
-    <p style="margin:24px 0 0"><a href="https://wa.me/34604808239?text=Hola%2C%20quiero%20pedir%20cita%20para%20un%20alisado" target="_blank" rel="noopener" class="pill pill-cobre pill-lg">Pide cita para tu alisado</a></p>
+    <p style="margin:24px 0 0"><a href="#reservar" data-reservar="alisado" class="pill pill-cobre pill-lg">Reserva tu alisado</a></p>
   </article>
   <article class="panel panel-blanco" id="botox">
     <h3>Bótox capilar</h3>
     <p>Elimina el encrespamiento, controla el exceso de volumen y aporta hidratación, brillo y suavidad, respetando la forma natural de tu cabello. Su duración aproximada es de entre 2 y 4 meses.</p>
-    <p style="margin:24px 0 0"><a href="https://wa.me/34604808239?text=Hola%2C%20quiero%20pedir%20cita%20para%20un%20b%C3%B3tox%20capilar" target="_blank" rel="noopener" class="pill pill-verde pill-lg">Pide cita para tu bótox</a></p>
+    <p style="margin:24px 0 0"><a href="#reservar" data-reservar="botox" class="pill pill-verde pill-lg">Reserva tu bótox</a></p>
   </article>
   <article class="panel panel-cobre" id="spa">
     <div class="spa-principal">
@@ -187,7 +228,7 @@
           <li><b>Duración:</b> 60 minutos en cabina + peinado</li>
           <li>Disponible en tarjeta regalo</li>
         </ul>
-        <p style="margin:24px 0 0"><a href="https://wa.me/34604808239?text=Hola%2C%20quiero%20pedir%20cita%20para%20un%20spa%20capilar" target="_blank" rel="noopener" class="pill pill-verde pill-lg">Pide cita para tu spa</a></p>
+        <p style="margin:24px 0 0"><a href="#reservar" data-reservar="spa" class="pill pill-verde pill-lg">Reserva tu spa</a></p>
       </div>
       <ol class="pasos">
         <li>Masajes con diferentes utensilios.</li>
@@ -224,7 +265,62 @@
   </article>
 </section>
 
-<section id="regalo" class="section arena">
+<section id="reservar" class="section arena">
+  <p class="tag">Reserva online</p>
+  <h2>Reserva tu cita</h2>
+  <p class="lead">Elige servicio, día y hora, y tu cita queda apuntada al momento. ¿Prefieres hablar antes? <a href="https://wa.me/34604808239?text=Hola%2C%20quiero%20pedir%20cita" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  <div id="reserva-wa" class="r-caja" hidden><p>Ahora mismo no podemos enseñarte la agenda. Escríbenos y te buscamos hora.</p><a href="https://wa.me/34604808239?text=Hola%2C%20quiero%20pedir%20cita" target="_blank" rel="noopener" class="pill pill-verde pill-lg">Pide tu cita por WhatsApp</a></div>
+  <div id="reserva-hecha" class="r-caja" role="status" hidden><h3 id="rh-titulo" tabindex="-1"></h3><p id="rh-texto"></p><button type="button" class="r-link" id="rh-otra">Volver al formulario</button></div>
+  <form id="reserva" class="r-form" novalidate>
+    <div class="r-pasos">
+      <fieldset class="r-caja"><legend>Servicio</legend>
+        <div id="r-servicios" class="r-ops"></div>
+        <div id="r-retoque" hidden>
+          <div id="r-meses-caja"><label for="r-ultimo">¿Cuánto hace de tu último alisado?</label><select id="r-ultimo"><option value="">Elige</option><option value="1">1 mes</option><option value="2">2 meses</option><option value="3">3 meses</option><option value="4">4 meses</option><option value="5">5 meses</option><option value="6">6 meses</option><option value="7">Más de 6 meses</option></select></div>
+          <p id="r-retoque-nota" class="r-nota" aria-live="polite"></p>
+        </div>
+      </fieldset>
+      <fieldset class="r-caja"><legend>Día y hora</legend>
+        <div id="r-meses" class="r-fila" role="group" aria-label="Mes"></div>
+        <div id="r-dias" class="r-dias" role="group" aria-label="Día"></div>
+        <div id="r-horas" class="r-fila" role="group" aria-label="Hora"></div>
+        <p class="r-nota">¿No encuentras hora? <button type="button" class="r-link" id="r-espera">Apúntate a la lista de espera</button></p>
+      </fieldset>
+      <fieldset class="r-caja"><legend>Tus datos</legend>
+        <label>Teléfono (WhatsApp)<input type="tel" id="r-tel" autocomplete="tel" maxlength="30"></label>
+        <div role="group" aria-labelledby="r-nac-t"><span id="r-nac-t" class="r-eti">Tu cumpleaños (opcional)</span><div class="r-par"><select id="r-nac-d" aria-label="Día"><option value="">día</option></select><select id="r-nac-m" aria-label="Mes"><option value="">mes</option></select></div></div>
+        <p class="r-nota">Si ya has venido, con el teléfono y el cumpleaños te reconocemos y no rellenas nada más.</p>
+        <div id="r-ella" class="r-ella" aria-live="polite" hidden></div>
+        <div id="r-nueva">
+          <label>Nombre<input type="text" id="r-nombre" autocomplete="given-name" maxlength="60"></label>
+          <div class="r-par"><label>Primer apellido<input type="text" id="r-ap1" autocomplete="family-name" maxlength="60"></label><label>Segundo (opcional)<input type="text" id="r-ap2" maxlength="60"></label></div>
+          <label>¿Cómo nos has conocido? (opcional)<select id="r-procedencia"><option value="">prefiero no decirlo</option><option value="instagram">Instagram</option><option value="anuncio">vi un anuncio</option><option value="google">Google</option><option value="recomendacion">me lo recomendaron</option><option value="calle">pasaba por la calle</option><option value="regalo">tarjeta regalo</option><option value="otra">otra</option></select></label>
+        </div>
+        <label>Código de tu tarjeta regalo o bono (opcional)<input type="text" id="r-codigo" autocomplete="off" maxlength="30" placeholder="SU-XXXX-XXXX"></label>
+        <label>Comentarios (opcional)<textarea id="r-notas" rows="2" maxlength="300"></textarea></label>
+      </fieldset>
+    </div>
+    <aside class="r-caja r-resumen"><h3>Tu cita</h3>
+      <dl><dt>Servicio</dt><dd id="s-servicio">—</dd><dt>Fecha</dt><dd id="s-fecha">—</dd><dt>Precio</dt><dd id="s-precio">—</dd></dl>
+      <p id="s-nota" class="r-nota" aria-live="polite"></p>
+      <p class="r-nota">Pagas en el salón. Unas 48 horas antes te escribimos por WhatsApp para que confirmes que vienes; si no confirmas al menos 24 horas antes, la cita se anula.</p>
+      <label class="r-check"><input type="checkbox" id="r-acepto"><span>He leído la <a href="/privacidad/" target="_blank">política de privacidad</a>.</span></label>
+      <button type="submit" id="r-enviar" class="pill pill-cobre pill-lg">Reservar cita</button>
+    </aside>
+  </form>
+  <form id="espera" class="r-caja r-espera" novalidate hidden>
+    <h3>Lista de espera</h3><p class="r-nota">Si se libera una hora, te escribimos por WhatsApp.</p>
+    <div class="r-par"><label>Nombre<input type="text" id="e-nombre" autocomplete="name" maxlength="80"></label><label>Teléfono (WhatsApp)<input type="tel" id="e-tel" autocomplete="tel" maxlength="30"></label></div>
+    <div class="r-par"><label>Servicio<select id="e-servicio"><option value="alisado">Alisado</option><option value="botox">Bótox capilar</option><option value="spa">Spa capilar</option></select></label><label>Cuándo<select id="e-franja"><option value="cualquiera">a cualquier hora</option><option value="manana">por la mañana</option><option value="tarde">por la tarde</option></select></label></div>
+    <label>Día (en blanco, cualquiera)<input type="date" id="e-fecha"></label>
+    <label class="r-check"><input type="checkbox" id="e-acepto"><span>Acepto que me escribáis por WhatsApp si se libera una hora y he leído la <a href="/privacidad/" target="_blank">política de privacidad</a>.</span></label>
+    <p id="e-error" class="r-error" role="alert"></p>
+    <button type="submit" id="e-enviar" class="pill pill-verde pill-lg">Apuntarme</button>
+  </form>
+  <noscript><p>Para reservar aquí hace falta JavaScript. También puedes pedir tu cita por WhatsApp al 604 808 239.</p></noscript>
+</section>
+
+<section id="regalo" class="section">
   <div style="max-width:760px">
     <p class="tag">Tarjetas regalo</p>
     <h2>Hay regalos que se disfrutan</h2>
@@ -262,7 +358,7 @@
   <svg class="onda" style="bottom:20px" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C200 100, 300 20, 500 40 S800 110, 950 60 S1120 20, 1200 50" fill="none" stroke="#D37550" stroke-width="2"/></svg>
   <div style="position:relative; max-width:760px">
     <p class="tag" style="color:var(--arena)">Contacto</p>
-    <h2>Pide tu cita</h2>
+    <h2>Ven a vernos</h2>
     <p><strong>Horario</strong><br>De lunes a viernes, de 10:00 a 18:00<span data-hasta="2027-01-11" hidden><br>Cerrado por vacaciones del 24 de diciembre al 10 de enero.</span></p>
     <p><strong>Dónde</strong><br>Carrer d'Alfons el Magnànim, 11A, bajo<br>12540 Vila-real · Castellón<br><a href="https://maps.app.goo.gl/UrssDC4w7Mv5gWWB6" target="_blank" rel="noopener">Ver en el mapa</a></p>
     <p><strong>Teléfono y WhatsApp</strong><br><a href="tel:+34604808239">604 808 239</a></p>
@@ -276,6 +372,7 @@
   <span>© 2026 SUAU Hair Experience · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a></span>
 </footer>
 
+<script src="/reserva.js?v=1" defer></script>
 <script>
 // Avisos con fecha (cierre por vacaciones): se ven hasta el día anterior a data-hasta, con la fecha de España
 (() => {
